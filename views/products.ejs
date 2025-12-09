@@ -1,0 +1,46 @@
+<%- include('partials/header') %>
+
+<div class="container">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">首页</a></li>
+            <li class="breadcrumb-item active" aria-current="page">产品展示</li>
+        </ol>
+    </nav>
+    
+    <h1 class="text-center mb-5">我们的产品</h1>
+    
+    <div class="row">
+        <% if (typeof products !== 'undefined' && products) { %>
+            <% products.forEach((product, index) => { %>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card fade-in-up" style="animation-delay: <%= index * 0.1 %>s">
+                        <div class="card-body text-center">
+                            <div class="product-icon mb-3">🥤</div>
+                            <h5 class="card-title"><%= product.name %></h5>
+                            <p class="card-text"><%= product.description %></p>
+                            <p class="price">¥ <%= product.price %></p>
+                            <button class="btn btn-primary add-to-cart" data-id="<%= product.id %>">加入购物车</button>
+                        </div>
+                    </div>
+                </div>
+            <% }) %>
+        <% } else { %>
+            <p class="text-center">暂无产品信息</p>
+        <% } %>
+    </div>
+</div>
+
+<style>
+.product-icon {
+    font-size: 3rem;
+}
+
+.price {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+</style>
+
+<%- include('partials/footer') %>
