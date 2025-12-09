@@ -1,12 +1,34 @@
-/* 基础样式 */
+/* 基础样式 - 升级色彩系统 */
 :root {
-  --primary-color: #8B4513;
-  --secondary-color: #D2691E;
-  --accent-color: #FFD700;
-  --light-color: #F5F5DC;
-  --dark-color: #3E2723;
-  --text-color: #333;
-  --bg-color: #FFF8F0;
+  /* 主色调：温暖琥珀色，传达奶茶的温馨与甜美 */
+  --primary-color: #E67E22;
+  /* 辅助色：深棕色提供对比，浅橙色增加活力 */
+  --secondary-color: #8B5A2B;
+  --accent-color: #FF9F1C;
+  /* 中性色系统：更细腻的灰度层次 */
+  --lightest-color: #FFFDFA;
+  --light-color: #F9F5F0;
+  --mid-color: #E8E0D5;
+  --dark-color: #4A3728;
+  --darkest-color: #2D231A;
+  /* 功能色：成功、错误、警告 */
+  --success-color: #27AE60;
+  --error-color: #E74C3C;
+  --warning-color: #F39C12;
+  /* 文本色：确保可读性 */
+  --text-primary: #2D231A;
+  --text-secondary: #6B5645;
+  --text-light: #F9F5F0;
+  /* 其他变量：阴影、过渡等 */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.16);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
 }
 
 * {
@@ -15,26 +37,58 @@
   box-sizing: border-box;
 }
 
+/* 排版系统升级 */
 body {
-  font-family: 'Arial', sans-serif;
-  background-color: var(--bg-color);
-  color: var(--text-color);
-  line-height: 1.6;
+  font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  background-color: var(--lightest-color);
+  color: var(--text-primary);
+  line-height: 1.65;
+  font-size: 16px;
 }
 
-/* 布局样式 */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 1rem;
+  color: var(--dark-color);
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.75rem; }
+h4 { font-size: 1.5rem; }
+h5 { font-size: 1.25rem; }
+h6 { font-size: 1.1rem; }
+
+p {
+  margin-bottom: 1rem;
+}
+
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: color var(--transition-normal);
+}
+
+a:hover {
+  color: var(--secondary-color);
+}
+
+/* 布局样式优化 */
 .container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 1.5rem;
 }
 
-/* 头部样式 */
+/* 头部样式 - 更现代的导航栏 */
 header {
-  background-color: var(--primary-color);
-  color: white;
+  background-color: var(--lightest-color);
   padding: 1rem 0;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 .header-content {
@@ -45,89 +99,173 @@ header {
 
 .logo {
   font-size: 1.8rem;
-  font-weight: bold;
-  color: var(--accent-color);
+  font-weight: 700;
+  color: var(--primary-color);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .logo span {
-  color: white;
+  color: var(--secondary-color);
 }
 
-/* 导航样式 */
+.logo-icon {
+  font-size: 1.5em;
+}
+
+/* 导航样式 - 更流畅的交互 */
 nav {
-  background-color: var(--secondary-color);
-  padding: 0.5rem 0;
+  background-color: var(--light-color);
+  padding: 0.75rem 0;
 }
 
 .nav-links {
   display: flex;
   list-style: none;
+  gap: 2rem;
 }
 
 .nav-links li {
-  margin-right: 1.5rem;
+  position: relative;
 }
 
 .nav-links a {
-  color: white;
+  color: var(--text-primary);
   text-decoration: none;
   font-weight: 500;
-  transition: color 0.3s;
+  padding: 0.5rem 0;
+  display: inline-block;
+  transition: color var(--transition-normal);
 }
 
 .nav-links a:hover {
-  color: var(--accent-color);
+  color: var(--primary-color);
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--primary-color);
+  transition: width var(--transition-normal);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
 }
 
 .user-info {
-  color: white;
+  color: var(--text-secondary);
   display: flex;
   align-items: center;
+  gap: 1.5rem;
 }
 
 .user-info a {
-  color: var(--accent-color);
-  margin-left: 1rem;
-  text-decoration: none;
+  color: var(--primary-color);
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-normal);
 }
 
-/* 主要内容区域 */
+.user-info a:hover {
+  background-color: var(--light-color);
+}
+
+/* 主要内容区域 - 增加层次感 */
 main {
-  min-height: calc(100vh - 200px);
-  padding: 2rem 0;
+  min-height: calc(100vh - 220px);
+  padding: 3rem 0;
 }
 
-/* 页脚样式 */
+/* 页脚样式 - 更精致的底部设计 */
 footer {
   background-color: var(--dark-color);
-  color: white;
-  text-align: center;
-  padding: 1.5rem 0;
+  color: var(--text-light);
+  padding: 3rem 0 2rem;
   margin-top: auto;
 }
 
-/* 卡片样式 */
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.footer-column h3 {
+  color: var(--lightest-color);
+  margin-bottom: 1.5rem;
+  font-size: 1.25rem;
+}
+
+.footer-links {
+  list-style: none;
+}
+
+.footer-links li {
+  margin-bottom: 0.75rem;
+}
+
+.footer-links a {
+  color: var(--mid-color);
+  transition: color var(--transition-normal);
+}
+
+.footer-links a:hover {
+  color: var(--accent-color);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.9rem;
+  color: var(--mid-color);
+}
+
+/* 卡片样式 - 更现代的卡片设计 */
 .card {
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  background: var(--lightest-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
   padding: 1.5rem;
   margin-bottom: 1.5rem;
-  transition: transform 0.3s, box-shadow 0.3s;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+  border: none;
+  overflow: hidden;
 }
 
 .card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+  box-shadow: var(--shadow-lg);
 }
 
 .card-title {
   color: var(--primary-color);
   margin-bottom: 1rem;
   font-size: 1.5rem;
+  position: relative;
+  padding-bottom: 0.5rem;
 }
 
-/* 表单样式 */
+.card-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 50px;
+  height: 3px;
+  background-color: var(--accent-color);
+  border-radius: 3px;
+}
+
+/* 表单样式 - 更精致的表单控件 */
 .form-group {
   margin-bottom: 1.5rem;
 }
@@ -135,39 +273,52 @@ footer {
 .form-label {
   display: block;
   margin-bottom: 0.5rem;
-  font-weight: bold;
+  font-weight: 500;
+  color: var(--text-secondary);
 }
 
 .form-input {
   width: 100%;
-  padding: 0.75rem;
-  border: 1px solid #ddd;
-  border-radius: 4px;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--mid-color);
+  border-radius: var(--radius-sm);
   font-size: 1rem;
-  transition: border-color 0.3s;
+  transition: all var(--transition-normal);
+  background-color: var(--lightest-color);
 }
 
 .form-input:focus {
   outline: none;
-  border-color: var(--secondary-color);
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.1);
 }
 
+/* 按钮样式 - 更丰富的按钮状态 */
 .btn {
   display: inline-block;
-  padding: 0.75rem 1.5rem;
-  background-color: var(--secondary-color);
+  padding: 0.85rem 1.75rem;
+  background-color: var(--primary-color);
   color: white;
   border: none;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   font-size: 1rem;
-  font-weight: bold;
+  font-weight: 500;
   text-transform: uppercase;
-  transition: background-color 0.3s;
+  letter-spacing: 0.5px;
+  transition: all var(--transition-normal);
+  text-align: center;
 }
 
 .btn:hover {
-  background-color: var(--primary-color);
+  background-color: var(--secondary-color);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: none;
 }
 
 .btn-primary {
@@ -175,115 +326,235 @@ footer {
 }
 
 .btn-primary:hover {
-  background-color: var(--dark-color);
+  background-color: #d35400;
 }
 
-/* 品牌卡片 */
+.btn-secondary {
+  background-color: var(--light-color);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+  background-color: var(--mid-color);
+  color: var(--dark-color);
+}
+
+/* 品牌卡片 - 更具吸引力的品牌展示 */
 .brand-card {
   text-align: center;
-  padding: 2rem;
+  padding: 2.5rem;
+  background: linear-gradient(145deg, var(--lightest-color), var(--light-color));
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-normal);
+}
+
+.brand-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-md);
 }
 
 .brand-logo {
-  font-size: 3rem;
-  margin-bottom: 1rem;
-  color: var(--secondary-color);
+  font-size: 4rem;
+  margin-bottom: 1.5rem;
+  color: var(--primary-color);
+  transition: transform var(--transition-normal);
+}
+
+.brand-card:hover .brand-logo {
+  transform: scale(1.1);
 }
 
 .brand-name {
-  font-size: 1.5rem;
-  margin-bottom: 0.5rem;
-  color: var(--primary-color);
+  font-size: 1.75rem;
+  margin-bottom: 0.75rem;
+  color: var(--secondary-color);
 }
 
-/* 巨幕样式 */
+/* 巨幕样式 - 更吸引人的英雄区域 */
 .jumbotron {
-  background: linear-gradient(rgba(139, 69, 19, 0.7), rgba(139, 69, 19, 0.7)), url('../images/teacup.jpg') no-repeat center center;
+  background: linear-gradient(rgba(139, 90, 43, 0.75), rgba(139, 90, 43, 0.75)), 
+              url('../images/teacup.jpg') no-repeat center center;
   background-size: cover;
+  background-attachment: fixed;
   color: white;
-  padding: 4rem 2rem;
+  padding: 6rem 2rem;
   text-align: center;
-  margin-bottom: 2rem;
-  border-radius: 8px;
+  margin-bottom: 3rem;
+  border-radius: var(--radius-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.jumbotron::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg, rgba(255, 159, 28, 0.1), transparent 60%);
 }
 
 .jumbotron-title {
-  font-size: 2.5rem;
-  margin-bottom: 1rem;
+  font-size: 3rem;
+  margin-bottom: 1.5rem;
   animation: fadeInUp 1s ease;
+  position: relative;
+  z-index: 1;
 }
 
 .jumbotron-text {
-  font-size: 1.2rem;
-  margin-bottom: 2rem;
+  font-size: 1.3rem;
+  max-width: 800px;
+  margin: 0 auto 2.5rem;
   animation: fadeInUp 1s ease 0.2s both;
+  position: relative;
+  z-index: 1;
 }
 
-/* 轮播图样式 */
+.jumbotron .btn {
+  position: relative;
+  z-index: 1;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+}
+
+/* 轮播图样式 - 更流畅的轮播体验 */
 .carousel {
   position: relative;
   overflow: hidden;
-  border-radius: 8px;
-  margin-bottom: 2rem;
+  border-radius: var(--radius-lg);
+  margin-bottom: 3rem;
+  box-shadow: var(--shadow-md);
 }
 
 .carousel-inner {
   display: flex;
-  transition: transform 0.5s ease;
+  transition: transform var(--transition-slow) ease-in-out;
 }
 
 .carousel-item {
   min-width: 100%;
+  position: relative;
 }
 
 .carousel-img {
   width: 100%;
-  height: 400px;
+  height: 500px;
   object-fit: cover;
+  display: block;
+}
+
+.carousel-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+  color: white;
+  padding: 2rem;
+  text-align: left;
 }
 
 .carousel-control {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background: rgba(0,0,0,0.5);
-  color: white;
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--dark-color);
   border: none;
-  padding: 1rem;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
   cursor: pointer;
   font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-normal);
+  opacity: 0.7;
 }
 
 .carousel-control.prev {
-  left: 1rem;
+  left: 1.5rem;
 }
 
 .carousel-control.next {
-  right: 1rem;
+  right: 1.5rem;
+}
+
+.carousel-control:hover {
+  background: white;
+  transform: translateY(-50%) scale(1.1);
+  opacity: 1;
 }
 
 .carousel-indicators {
   position: absolute;
-  bottom: 1rem;
-  left: 50%;
-  transform: translateX(-50%);
+  bottom: 1.5rem;
+  right: 1.5rem;
   display: flex;
+  gap: 0.5rem;
 }
 
 .indicator {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: rgba(255,255,255,0.5);
-  margin: 0 0.3rem;
+  background: rgba(255, 255, 255, 0.5);
+  margin: 0;
   cursor: pointer;
+  transition: all var(--transition-normal);
 }
 
 .indicator.active {
   background: white;
+  width: 30px;
+  border-radius: 6px;
 }
 
-/* 动画效果 */
+/* 产品卡片样式 */
+.product-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: all var(--transition-normal);
+}
+
+.product-image {
+  height: 220px;
+  overflow: hidden;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.05);
+}
+
+.product-info {
+  padding: 1.5rem;
+}
+
+.product-name {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: var(--dark-color);
+}
+
+.product-price {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+}
+
+/* 动画效果增强 */
 @keyframes fadeInUp {
   from {
     opacity: 0;
@@ -295,28 +566,60 @@ footer {
   }
 }
 
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
 .fade-in-up {
   animation: fadeInUp 0.6s ease;
 }
 
-/* 响应式设计 */
+.fade-in {
+  animation: fadeIn 0.8s ease;
+}
+
+.pulse {
+  animation: pulse 2s infinite;
+}
+
+/* 响应式设计优化 */
+@media (max-width: 992px) {
+  .jumbotron {
+    padding: 5rem 1.5rem;
+  }
+  
+  .jumbotron-title {
+    font-size: 2.5rem;
+  }
+  
+  .carousel-img {
+    height: 400px;
+  }
+}
+
 @media (max-width: 768px) {
   .header-content {
     flex-direction: column;
+    gap: 1rem;
     text-align: center;
   }
   
   .nav-links {
     flex-wrap: wrap;
     justify-content: center;
-  }
-  
-  .nav-links li {
-    margin: 0.5rem;
+    gap: 1rem;
   }
   
   .jumbotron {
-    padding: 2rem 1rem;
+    padding: 4rem 1rem;
+    background-attachment: scroll;
   }
   
   .jumbotron-title {
@@ -324,13 +627,17 @@ footer {
   }
   
   .carousel-img {
-    height: 250px;
+    height: 300px;
   }
+  
+  h1 { font-size: 2.25rem; }
+  h2 { font-size: 1.75rem; }
+  h3 { font-size: 1.5rem; }
 }
 
 @media (max-width: 576px) {
   .container {
-    padding: 0 10px;
+    padding: 0 1rem;
   }
   
   .card {
@@ -338,15 +645,32 @@ footer {
   }
   
   .jumbotron-title {
-    font-size: 1.8rem;
+    font-size: 1.75rem;
+  }
+  
+  .jumbotron-text {
+    font-size: 1.1rem;
   }
   
   .form-input {
-    padding: 0.5rem;
+    padding: 0.75rem;
   }
   
   .btn {
-    padding: 0.5rem 1rem;
+    padding: 0.75rem 1.25rem;
     width: 100%;
+  }
+  
+  .brand-card {
+    padding: 1.5rem;
+  }
+  
+  .brand-logo {
+    font-size: 3rem;
+  }
+  
+  .footer-content {
+    grid-template-columns: 1fr;
+    text-align: center;
   }
 }

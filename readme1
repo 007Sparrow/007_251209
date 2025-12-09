@@ -1,0 +1,33 @@
+milktea-website/
+├── app.js                  # 应用入口文件
+├── package.json            # 项目依赖配置
+├── package-lock.json       # 依赖版本锁定文件
+├── README.md               # 项目说明文档
+├── .gitignore              # Git忽略文件配置
+├── public/                 # 静态资源目录
+│   ├── css/                # 样式文件
+│   ├── js/                 # 前端脚本
+│   └── images/             # 图片资源
+├── views/                  # 视图模板目录
+│   ├── index.ejs           # 首页模板
+│   ├── login.ejs           # 登录页模板
+│   ├── register.ejs        # 注册页模板
+│   ├── products.ejs        # 产品展示页模板
+│   └── partials/           # 模板片段
+│       ├── header.ejs
+│       ├── footer.ejs
+│       └── nav.ejs
+├── routes/                 # 路由模块目录
+│   ├── index.js            # 首页路由
+│   ├── auth.js             # 认证相关路由(登录/注册)
+│   └── products.js         # 产品相关路由
+├── controllers/            # 控制器目录
+│   ├── authController.js   # 认证控制器
+│   └── productController.js # 产品控制器
+├── models/                 # 数据模型目录
+│   ├── user.js             # 用户模型
+│   └── product.js          # 产品模型
+├── db/                     # 数据库相关目录
+│   └── database.js         # 数据库连接配置
+└── middleware/             # 中间件目录
+    └── auth.js             # 认证中间件
