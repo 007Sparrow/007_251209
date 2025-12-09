@@ -53,6 +53,28 @@ const checkAuth = (req, res, next) => {
 app.use(checkAuth);
 
 // 路由定义
+// 欢迎页 - 作为初始页面
+app.get('/welcome', (req, res) => {
+  // 如果用户未登录，显示欢迎页；已登录用户直接进入首页
+  if (!req.session.user) {
+    res.render('welcome', { title: '欢迎来到奶茶世界' });
+  } else {
+    res.redirect('/');
+  }
+});
+
+// 设置默认访问路径为欢迎页
+app.get('/', (req, res) => {
+  // 如果是首次访问且未登录，重定向到欢迎页
+  if (!req.session.user && !req.session.visited) {
+    req.session.visited = true;
+    return res.redirect('/welcome');
+  }
+  res.render('index', { title: '首页', brands });
+});
+
+
+
 // 首页
 app.get('/', (req, res) => {
   res.render('index', { title: '首页', brands });
