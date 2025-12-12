@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - 奶茶网站</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">NanaTea<span>奶奶茶</span></div>
+            <div class="user-info">
+                <% if (typeof user !== 'undefined' && user) { %>
+                    欢迎, <%= user.username %> | <a href="/logout">退出</a>
+                <% } else { %>
+                    <a href="/login">登录</a> | <a href="/register">注册</a>
+                <% } %>
+            </div>
+        </div>
+    </header>
+    
+    <style>
+        :root {
+            --text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            --radius-lg: 50px;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+        }
+        
+        body, html {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+        
+        /* 主容器样式 */
+        .welcome-container {
+            position: relative;
+            min-height: calc(100vh - 80px); /* 调整高度以适应没有导航栏的情况 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(230, 126, 34, 0), rgba(139, 90, 43, 0)),
+                        url('/images/background1.jpg') no-repeat center center;
+            background-size: cover;
+            text-align: center;
+            color: white;
+            margin: 0;
+            border-radius: 0;
+            padding: 2rem;
+            box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* 装饰元素 */
+        .welcome-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 20%, rgba(255, 159, 28, 0.3) 0%, transparent 60%);
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        /* 在主容器中添加更多装饰元素 */
+        .welcome-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 70% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 20% 40%, rgba(255, 255, 255, 0.05) 0%, transparent 25%);
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        /* 内容容器 */
+        .welcome-content {
+            width: 30%;
+            max-width: none;
+            padding: 3rem 2rem;
+            position: relative;
+            z-index: 2;
+            
+            /* 多层半透明背景 */
+            background: 
+                linear-gradient(135deg, 
+                    rgba(255, 255, 255, 0.1) 0%, 
+                    rgba(255, 255, 255, 0.02) 100%);
+            
+            /* 强化毛玻璃效果 */
+            backdrop-filter: blur(10px) saturate(120%);
+            -webkit-backdrop-filter: blur(10px) saturate(120%);
+            
+            /* 多重阴影创造深度 */
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.25),
+                0 4px 16px rgba(0, 0, 0, 0.15),
+                inset 0 2px 10px rgba(255, 255, 255, 0.2),
+                inset 0 -2px 10px rgba(0, 0, 0, 0.1);
+            
+            /* 精细边框 */
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 20px;
+            
+            /* 3D透视效果 */
+            transform: perspective(1000px) translateZ(0);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            
+            margin-left: auto;
+            margin-right: 5%;
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+        
+        .welcome-content:hover {
+            transform: perspective(1000px) translateZ(10px);
+            box-shadow: 
+                0 15px 40px rgba(0, 0, 0, 0.3),
+                0 8px 20px rgba(0, 0, 0, 0.2),
+                inset 0 2px 15px rgba(255, 255, 255, 0.3),
+                inset 0 -2px 15px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* 标题包装器 */
+        .title-wrapper {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            flex-shrink: 0;
+        }
+        
+        /* 标题样式 */
+        .welcome-title {
+            font-size: clamp(1.2rem, 4vw, 2.5rem);
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            text-shadow: var(--text-shadow);
+            
+            /* 字体颜色设置为 --secondary-color */
+            color: var(--secondary-color);
+            
+            /* 渐变描边效果 */
+            background: linear-gradient(to bottom, var(--mid-color) 30%, var(--primary-color) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: var(--secondary-color);
+            -webkit-text-stroke: 3.5px transparent;
+            
+            letter-spacing: 2px;
+            animation: fadeInUp 1s ease, pulse 3s infinite alternate;
+            white-space: normal;
+            overflow: visible;
+            max-width: 100%;
+            line-height: 1.2;
+            position: relative; 
+        }
+        
+        .welcome-title::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: inherit;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: inherit;
+            z-index: -1;
+            filter: blur(8px);
+            opacity: 0.5;
+        }
+        
+        /* 添加英文副标题样式 */
+        .welcome-title-en {
+            font-size: clamp(0.8rem, 1.5vw, 1.3rem);
+            margin-bottom: 1.5rem;
+            /* 添加多重文本阴影实现投影效果 */
+            text-shadow: 
+                0 2px 4px rgba(0, 0, 0, 0.3),
+                0 4px 8px rgba(0, 0, 0, 0.2),
+                0 8px 16px rgba(0, 0, 0, 0.1);
+            color: var(--secondary-color);
+            letter-spacing: 1px;
+            font-weight: 400;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.3s forwards;
+            white-space: normal;
+            overflow: visible;
+            max-width: 100%;
+            line-height: 1.3;
+        }
+        
+        /* 按钮样式 */
+        .enter-btn {
+            padding: 1.2rem 3.5rem;
+            font-size: clamp(1rem, 2vw, 1.4rem);
+            background: var(--secondary-color);
+            border: none;
+            border-radius: var(--radius-lg);
+            /*按钮文字*/
+            color: var(--mid-color);
+            cursor: pointer;
+            transition: var(--transition-slow);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 550;
+            box-shadow: 0 8px 25px rgba(230, 126, 34, 0.4);
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.8s forwards;
+        }
+        
+        /* 按钮hover效果 */
+        .enter-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 30px rgba(230, 126, 34, 0.6);
+            background: var(--primary-color);
+            /* hover时文字颜色变为白色以保持对比度 */
+            color: var(--lightest-color);
+        }
+        
+        /* 按钮波纹效果 */
+        .enter-btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+        
+        .enter-btn:hover::after {
+            width: 300px;
+            height: 300px;
+        }
+        
+
+
+/* 容器样式1 */
+.container1 {
+    position: relative;
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    margin: 0;
+    border-radius: 0;
+    padding: 2rem;
+    box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.3);
+    flex-direction: column;
+}
+
+.container1-hint {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 1.8rem;
+    color: black;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.container1-content {
+    display: flex;
+    width: 100%;
+    max-width: 1200px;
+    gap: 2rem;
+    align-items: center;
+}
+
+/* 左侧区域 */
+.left-section {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.center-image {
+    max-width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+}
+
+/* 右侧区域 */
+.right-section {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; /* 增加间隔 */
+    width: 100%;
+    max-width: 450px; /* 增加最大宽度 */
+}
+
+/* 翻转卡片样式 */
+.flip-card {
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 130px; /* 增加卡片高度 */
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.flip-card.flipped .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* 修改卡片正面为纯色背景 */
+.flip-card-front {
+    background: #FFF3D9; /* 指定的纯色背景 */
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* 调整卡片背面颜色 */
+.flip-card-back {
+    background: linear-gradient(135deg, 
+        var(--accent-color) 0%, 
+        var(--mid-color) 100%);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    transform: rotateY(180deg);
+}
+
+/* 调整卡片序号颜色 */
+.card-number {
+    font-size: 3rem; 
+    font-weight: 500;
+    color: var(--primary-color); 
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.card-image {
+    width: 90%;
+    height: 90%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+        /* 动画定义 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            100% {
+                transform: scale(1.02);
+            }
+        }
+        
+        @keyframes fadeIn {
+            0% {
+                opacity: 0.9;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+        
+        /* 响应式适配 */
+        @media (max-width: 992px) {
+    .container1-content {
+        flex-direction: column;
+        gap: 2rem;
+    }
+    
+    .left-section, .right-section {
+        width: 100%;
+    }
+    
+    .center-image {
+        max-height: 300px;
+    }
+}
+        @media (max-width: 768px) {
+            .welcome-container {
+                min-height: calc(100vh - 60px); /* 调整移动端高度 */
+            }
+            
+            .welcome-content {
+                padding: 2rem 1.5rem;
+                margin: 0 1rem;
+                width: 80%;
+                margin-left: auto;
+                margin-right: auto;
+                text-align: center;
+                align-items: center;
+            }
+            
+            .enter-btn {
+                padding: 1rem 3rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .welcome-content {
+                width: 90%;
+                padding: 1.5rem 1rem;
+            }
+            
+            .welcome-subtitle {
+                margin-bottom: 2rem;
+            }
+            
+            .enter-btn {
+                padding: 1rem 2.5rem;
+                letter-spacing: 1px;
+            }
+
+
+            .container1 {
+        min-height: calc(100vh - 60px);
+        padding: 1rem;
+    }
+    
+    .card-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.5rem;
+        max-width: 300px;
+    }
+    
+    .flip-card-inner {
+        height: 80px;
+    }
+        }
+    </style>
+
+    <div class="welcome-container">
+        <div class="welcome-content">
+            <div class="title-wrapper">
+                <h1 class="welcome-title">欢迎来到NanaTea</h1>
+                <p class="welcome-title-en">Welcome to NanaTea</p>
+            </div>
+            <a href="/" class="enter-btn">进入网站</a>
+        </div>
+    </div>
+
+    <div class="container1">
+        <div class="container1-hint">
+            <p>—— 今天喝什么？——</p>
+        </div>
+        <div class="container1-content">
+            <!-- 左侧图片区域 -->
+            <div class="left-section">
+                <img src="/images/card/card0.jpg" alt="产品展示" class="center-image">
+            </div>
+            
+            <!-- 右侧九宫格卡片区域 -->
+            <div class="right-section">
+                <div class="card-grid">
+                    <!-- 9张卡片 -->
+                    <div class="flip-card" onclick="flipCard(this)">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <span class="card-number">1</span>
+                            </div>
+                            <div class="flip-card-back">
+                                <img src="" alt="随机图片" class="card-image">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flip-card" onclick="flipCard(this)">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <span class="card-number">2</span>
+                            </div>
+                            <div class="flip-card-back">
+                                <img src="" alt="随机图片" class="card-image">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flip-card" onclick="flipCard(this)">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <span class="card-number">3</span>
+                            </div>
+                            <div class="flip-card-back">
+                                <img src="" alt="随机图片" class="card-image">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flip-card" onclick="flipCard(this)">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <span class="card-number">4</span>
+                            </div>
+                            <div class="flip-card-back">
+                                <img src="" alt="随机图片" class="card-image">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flip-card" onclick="flipCard(this)">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <span class="card-number">5</span>
+                            </div>
+                            <div class="flip-card-back">
+                                <img src="" alt="随机图片" class="card-image">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flip-card" onclick="flipCard(this)">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <span class="card-number">6</span>
+                            </div>
+                            <div class="flip-card-back">
+                                <img src="" alt="随机图片" class="card-image">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flip-card" onclick="flipCard(this)">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <span class="card-number">7</span>
+                            </div>
+                            <div class="flip-card-back">
+                                <img src="" alt="随机图片" class="card-image">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flip-card" onclick="flipCard(this)">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <span class="card-number">8</span>
+                            </div>
+                            <div class="flip-card-back">
+                                <img src="" alt="随机图片" class="card-image">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flip-card" onclick="flipCard(this)">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <span class="card-number">9</span>
+                            </div>
+                            <div class="flip-card-back">
+                                <img src="" alt="随机图片" class="card-image">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <%- include('partials/footer') %>
+
+<script>
+    // 图片数组 - 请替换成您的11张图片路径
+    const imageArray = [
+        '/images/card/1.jpg',
+        '/images/card/2.jpg',
+        '/images/card/3.jpg',
+        '/images/card/4.jpg',
+        '/images/card/5.jpg',
+        '/images/card/6.jpg',
+        '/images/card/7.jpg',
+        '/images/card/8.jpg',
+        '/images/card/9.jpg',
+        '/images/card/10.jpg',
+        '/images/card/11.jpg'
+    ];
+    
+    // 初始化卡片背面图片
+    document.addEventListener('DOMContentLoaded', function() {
+        const cardImages = document.querySelectorAll('.card-image');
+        cardImages.forEach(img => {
+            const randomImage = imageArray[Math.floor(Math.random() * imageArray.length)];
+            img.src = randomImage;
+        });
+    });
+    
+    // 翻转卡片函数
+    function flipCard(card) {
+        card.classList.toggle('flipped');
+    }
+</script>
+</body>
+</html>

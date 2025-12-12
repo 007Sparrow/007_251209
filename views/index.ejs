@@ -1,0 +1,186 @@
+<%- include('partials/header') %>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <div class="container-fluid px-0">
+        <!-- 英雄区域（jumbotron巨幕效果） -->
+        <div class="jumbotron jumbotron-fluid rounded-0 mb-0 position-relative"
+            style="height: 500px; overflow: hidden;">
+            <!-- 轮播背景 -->
+            <div class="position-absolute top-0 start-0 w-100 h-100">
+                <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+                    <!-- 轮播项 -->
+                    <div class="carousel-inner h-100">
+                        <div class="carousel-item active h-100">
+                            <img src="/images/bg1.jpg" alt="奶茶1" class="d-block w-100 h-100" style="object-fit: cover;"
+                                onerror="this.onerror=null;this.src='https://via.placeholder.com/1200x500/FF9E6D/FFFFFF?text=奶茶1';">
+                        </div>
+                        <div class="carousel-item h-100">
+                            <img src="/images/bg2.jpg" alt="奶茶2" class="d-block w-100 h-100" style="object-fit: cover;"
+                                onerror="this.onerror=null;this.src='https://via.placeholder.com/1200x500/FF9E6D/FFFFFF?text=奶茶2';">
+                        </div>
+                        <div class="carousel-item h-100">
+                            <img src="/images/bg3.jpg" alt="奶茶3" class="d-block w-100 h-100" style="object-fit: cover;"
+                                onerror="this.onerror=null;this.src='https://via.placeholder.com/1200x500/FF9E6D/FFFFFF?text=奶茶3';">
+                        </div>
+                    </div>
+
+                    <!-- 左右控制按钮 -->
+                    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel"
+                        data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel"
+                        data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+
+                    <!-- 底部指示器 -->
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"
+                            aria-current="true"></button>
+                        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+                        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 巨幕内容 -->
+            <div class="container position-relative h-100 d-flex align-items-center justify-content-center"
+                style="background: rgba(0, 0, 0, 0.4); z-index: 2;">
+                <div class="text-center text-white">
+                    <h1 class="display-2 fw-bold mb-3">NanaTea！</h1>
+                    <p class="lead fs-4 mb-4">品味每一杯用心制作的奶茶，享受生活的甜蜜时光</p>
+                    <a href="/products" class="btn btn-primary btn-lg">查看我们的测评</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 品牌介绍 -->
+        <div class="container my-5">
+            <h2 class="text-center mb-4">热门品牌</h2>
+            <div class="row" id="brands-list">
+                <!-- 初始显示前4个品牌 -->
+                <% for(let i=0; i < Math.min(4, brands.length); i++) { %>
+                    <div class="col-lg-3 col-md-6 mb-4">
+                        <div class="card h-100 shadow-sm border-0">
+                            <div class="card-body text-center py-4">
+                                <div class="display-4 mb-3">🍵</div>
+                                <h5 class="card-title">
+                                    <%= brands[i].name %>
+                                </h5>
+                                <p class="card-text">
+                                    <%= brands[i].description %>
+                                </p>
+                                <a href="/brand/<%= brands[i].id %>" class="btn btn-primary">查看详情</a>
+                            </div>
+                        </div>
+                    </div>
+                    <% } %>
+            </div>
+
+            <div class="text-center" id="load-more-container">
+                <% if (brands.length> 4) { %>
+                    <button id="load-brands" class="btn btn-outline-secondary">加载更多品牌</button>
+                    <% } %>
+                        <div id="no-more-message" class="mt-3 text-muted" style="display: none;">这是全部了哦</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AJAX加载品牌功能 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            // 预加载轮播图片
+            const carouselImages = [
+                '/images/bg1.jpg',
+                '/images/bg2.jpg',
+                '/images/bg3.jpg'
+            ];
+
+            // 预加载函数
+            function preloadImages(imageUrls) {
+                imageUrls.forEach(url => {
+                    const img = new Image();
+                    img.src = url;
+                    img.onerror = function () {
+                        console.warn('图片加载失败:', url);
+                    };
+                });
+            }
+
+            // 执行预加载
+            preloadImages(carouselImages);
+
+            // AJAX加载品牌功能
+            let currentPage = 1;
+            const loadBrandsButton = document.getElementById('load-brands');
+            const brandsList = document.getElementById('brands-list');
+            const noMoreMessage = document.getElementById('no-more-message');
+
+            if (loadBrandsButton) {
+                loadBrandsButton.addEventListener('click', async function () {
+                    try {
+                        currentPage++;
+                        loadBrandsButton.disabled = true;
+                        loadBrandsButton.textContent = '加载中...';
+
+                        const response = await fetch(`/api/brands/page/${currentPage}`);
+                        const data = await response.json();
+
+                        if (data.brands && data.brands.length > 0) {
+                            let brandCardsHTML = '';
+                            data.brands.forEach(brand => {
+                                brandCardsHTML += `
+                <div class="col-lg-3 col-md-6 mb-4">
+                  <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center py-4">
+                      <div class="display-4 mb-3">🍵</div>
+                      <h5 class="card-title">${brand.name}</h5>
+                      <p class="card-text">${brand.description || '暂无介绍'}</p>
+                      <a href="/brand/${brand.id}" class="btn btn-primary">查看详情</a>
+                    </div>
+                  </div>
+                </div>
+              `;
+                            });
+
+                            brandsList.insertAdjacentHTML('beforeend', brandCardsHTML);
+
+                            // 使用从服务器返回的 totalPages 来判断是否还有更多数据
+                            if (data.isLastPage) {
+                                loadBrandsButton.style.display = 'none';
+                                noMoreMessage.style.display = 'block';
+                            } else {
+                                loadBrandsButton.disabled = false;
+                                loadBrandsButton.textContent = '加载更多品牌';
+                            }
+                        } else {
+                            loadBrandsButton.style.display = 'none';
+                            noMoreMessage.style.display = 'block';
+                        }
+                    } catch (error) {
+                        console.error('加载品牌失败:', error);
+                        loadBrandsButton.disabled = false;
+                        loadBrandsButton.textContent = '加载更多品牌';
+                        // 使用更友好的方式提示用户，而不是alert
+                        const errorMessage = document.createElement('div');
+                        errorMessage.className = 'alert alert-danger mt-3';
+                        errorMessage.textContent = '网络异常，加载品牌失败，请稍后重试';
+                        errorMessage.role = 'alert';
+                        loadBrandsButton.parentNode.insertBefore(errorMessage, loadBrandsButton.nextSibling);
+                        
+                        // 3秒后自动移除错误消息
+                        setTimeout(() => {
+                            if (errorMessage.parentNode) {
+                                errorMessage.parentNode.removeChild(errorMessage);
+                            }
+                        }, 3000);
+                    }
+                });
+            }
+        });
+    </script>
+
+    <%- include('partials/footer') %>

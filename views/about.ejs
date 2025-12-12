@@ -1,0 +1,498 @@
+<%- include('partials/header') %>
+<!-- 引入Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<style>
+    /* 自定义样式 */
+    :root {
+        --primary-color: #ff9e6d; /* 奶茶主色调 - 温暖橙色 */
+        --secondary-color: #6a4028; /* 奶茶棕色 */
+        --accent-color: #ffd166; /* 点缀黄色 */
+        --light-bg: #fff9f2; /* 浅奶茶背景 */
+        --text-dark: #4a3520; /* 深棕色文字 */
+        --text-light: #8b7355; /* 浅棕色文字 */
+    }
+    
+    body {
+        background-color: #fffdfa;
+        color: var(--text-dark);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    .brand-header {
+        position: relative;
+        padding: 2rem 0;
+        background: linear-gradient(135deg, rgba(255,158,109,0.1) 0%, rgba(255,209,102,0.05) 100%);
+        border-radius: 0 0 2rem 2rem;
+        margin-bottom: 1.5rem;
+        overflow: hidden;
+    }
+    
+    .brand-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ff9e6d' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        z-index: -1;
+    }
+    
+    .brand-title {
+        font-family: 'Arial Rounded MT Bold', 'Segoe UI', sans-serif;
+        font-weight: 700;
+        font-size: 2.5rem;
+        color: var(--secondary-color);
+        letter-spacing: 1px;
+        position: relative;
+        display: inline-block;
+    }
+    
+    .brand-title::after {
+        content: '';
+        position: absolute;
+        bottom: -8px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+        border-radius: 2px;
+    }
+    
+    .brand-tagline {
+        font-size: 1.1rem;
+        color: var(--text-light);
+        margin-top: 0.8rem;
+        font-weight: 300;
+        letter-spacing: 0.5px;
+    }
+    
+    .section-card {
+        background-color: white;
+        border-radius: 16px;
+        transition: all 0.3s ease;
+        border: none;
+        box-shadow: 0 5px 20px rgba(106, 63, 40, 0.08);
+        height: 100%;
+        padding: 1.5rem;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .section-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 5px;
+        height: 100%;
+        background: linear-gradient(to bottom, var(--primary-color), var(--accent-color));
+        border-radius: 5px 0 0 5px;
+    }
+    
+    .section-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(106, 63, 40, 0.12);
+    }
+    
+    .section-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--secondary-color);
+        margin-bottom: 1rem;
+        padding-bottom: 0.8rem;
+        border-bottom: 2px solid rgba(255, 158, 109, 0.15);
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .section-title i {
+        color: var(--primary-color);
+        font-size: 1.5rem;
+    }
+    
+    .section-content {
+        color: var(--text-light);
+        line-height: 1.7;
+        font-size: 1rem;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .content-body {
+        flex-grow: 1;
+    }
+    
+    .highlight-text {
+        color: var(--primary-color);
+        font-weight: 600;
+        background-color: rgba(255, 158, 109, 0.08);
+        padding: 2px 6px;
+        border-radius: 4px;
+    }
+    
+    .timeline-item {
+        position: relative;
+        padding-left: 2rem;
+        margin-bottom: 1.2rem;
+    }
+    
+    .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.5rem;
+        width: 12px;
+        height: 12px;
+        background-color: var(--accent-color);
+        border-radius: 50%;
+        border: 2px solid white;
+        box-shadow: 0 0 0 2px var(--primary-color);
+    }
+    
+    .timeline-item::after {
+        content: '';
+        position: absolute;
+        left: 5px;
+        top: 1.3rem;
+        width: 2px;
+        height: calc(100% + 0.8rem);
+        background-color: rgba(255, 158, 109, 0.2);
+    }
+    
+    .timeline-item:last-child::after {
+        display: none;
+    }
+    
+    .timeline-year {
+        color: var(--primary-color);
+        font-weight: 600;
+        font-size: 1rem;
+        margin-bottom: 0.2rem;
+    }
+    
+    .timeline-content {
+        color: var(--text-light);
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+    
+    .advantage-item {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 1.2rem;
+        padding: 0.8rem;
+        border-radius: 10px;
+        background-color: rgba(255, 249, 242, 0.7);
+        transition: all 0.3s ease;
+    }
+    
+    .advantage-item:hover {
+        background-color: rgba(255, 158, 109, 0.08);
+        transform: translateX(3px);
+    }
+    
+    .advantage-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+        border-radius: 10px;
+        margin-right: 1rem;
+        flex-shrink: 0;
+        color: white;
+        font-size: 1.2rem;
+    }
+    
+    .advantage-text h5 {
+        font-size: 1rem;
+        color: var(--secondary-color);
+        margin-bottom: 0.3rem;
+    }
+    
+    .advantage-text p {
+        font-size: 0.9rem;
+        line-height: 1.5;
+        margin-bottom: 0;
+    }
+    
+    .vision-section {
+        background: linear-gradient(135deg, rgba(255, 158, 109, 0.1) 0%, rgba(255, 209, 102, 0.05) 100%);
+        border-radius: 16px;
+        padding: 2rem;
+        margin-top: 2rem;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(255, 158, 109, 0.1);
+    }
+    
+    .vision-title {
+        font-size: 1.6rem;
+        color: var(--secondary-color);
+        margin-bottom: 1.2rem;
+        position: relative;
+        z-index: 1;
+        text-align: center;
+    }
+    
+    .vision-content {
+        font-size: 1rem;
+        line-height: 1.7;
+        color: var(--text-light);
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    
+    .vision-icons {
+        display: flex;
+        justify-content: center;
+        margin-top: 1rem;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .vision-icon {
+        font-size: 1.5rem;
+        margin: 0 0.8rem;
+        color: var(--primary-color);
+    }
+    
+    .vision-icon:nth-child(2) {
+        color: var(--accent-color);
+    }
+    
+    .vision-icon:nth-child(3) {
+        color: var(--primary-color);
+    }
+    
+    .vision-icon:nth-child(4) {
+        color: var(--accent-color);
+    }
+    
+    .breadcrumb-custom {
+        background-color: transparent;
+        padding-left: 0;
+        margin-bottom: 0.5rem;
+    }
+    
+    .breadcrumb-custom .breadcrumb-item a {
+        color: var(--primary-color);
+        text-decoration: none;
+        font-size: 0.9rem;
+    }
+    
+    .breadcrumb-custom .breadcrumb-item.active {
+        color: var(--secondary-color);
+        font-weight: 500;
+    }
+    
+    .breadcrumb-custom .breadcrumb-item+.breadcrumb-item::before {
+        color: var(--text-light);
+        content: ">";
+    }
+    
+    /* 响应式调整 */
+    @media (max-width: 768px) {
+        .brand-title {
+            font-size: 2rem;
+        }
+        
+        .brand-tagline {
+            font-size: 1rem;
+        }
+        
+        .section-card {
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .section-title {
+            font-size: 1.3rem;
+        }
+        
+        .vision-section {
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .vision-title {
+            font-size: 1.4rem;
+        }
+        
+        .advantage-item {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .advantage-icon {
+            margin-right: 0;
+            margin-bottom: 0.8rem;
+        }
+    }
+    
+    @media (min-width: 769px) {
+        .card-row {
+            margin-bottom: 1rem;
+        }
+        
+        .section-card {
+            min-height: 350px; /* 统一卡片最小高度 */
+        }
+    }
+</style>
+
+<div class="brand-header">
+    <div class="container">
+        <!-- 面包屑导航 -->
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb breadcrumb-custom">
+                <li class="breadcrumb-item"><a href="/">首页</a></li>
+                <li class="breadcrumb-item active" aria-current="page">关于我们</li>
+            </ol>
+        </nav>
+        
+        <!-- 页面主标题 -->
+        <div class="text-center">
+            <h1 class="brand-title">NaNaTea奶奶茶</h1>
+            <p class="brand-tagline">一站式大牌奶茶集合站 · 承包你的所有甜</p>
+            
+            <!-- 装饰性元素 -->
+            <div class="d-flex justify-content-center align-items-center mt-3">
+                <div style="width: 30px; height: 2px; background-color: var(--accent-color);"></div>
+                <div class="mx-2" style="font-size: 1.2rem; color: var(--primary-color);">❤</div>
+                <div style="width: 30px; height: 2px; background-color: var(--accent-color);"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 主体内容 -->
+<div class="container mb-5">
+    <div class="row card-row g-4">
+        <!-- 左侧：品牌故事与理念 -->
+        <div class="col-lg-6">
+            <!-- 我们的初心 -->
+            <div class="section-card">
+                <h3 class="section-title"><i class="bi bi-heart-fill"></i>我们的初心</h3>
+                <div class="section-content">
+                    <div class="content-body">
+                        <p>作为一群热爱奶茶的年轻人，我们深知选择困难的烦恼：想喝A品牌的经典珍珠奶茶，又馋B品牌的季节限定鲜果茶，还要切换多个平台比价、下单，费时又费力。</p>
+                        <p class="mt-2">2018年，<span class="highlight-text">NaNaTea奶奶茶</span>应运而生——我们不想只做一家茶饮店，而是要打造一个<span class="highlight-text">国内大牌奶茶集合平台</span>，把喜茶、奈雪的茶、茶颜悦色、蜜雪冰城、古茗等数十个国民级奶茶品牌汇聚一堂，让年轻人不用奔波、不用切换APP，在一个网站就能轻松解锁所有心仪味道。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右侧：核心优势 -->
+        <div class="col-lg-6">
+            <div class="section-card">
+                <h3 class="section-title"><i class="bi bi-star-fill"></i>核心优势</h3>
+                <div class="section-content">
+                    <div class="content-body">
+                        <div class="advantage-item">
+                            <div class="advantage-icon">
+                                <i class="bi bi-cup-straw"></i>
+                            </div>
+                            <div class="advantage-text">
+                                <h5 class="fw-bold">大牌全覆盖</h5>
+                                <p>汇聚国内30+一线、网红奶茶品牌，爆款单品一站式集齐</p>
+                            </div>
+                        </div>
+                        
+                        <div class="advantage-item">
+                            <div class="advantage-icon">
+                                <i class="bi bi-arrow-through-heart"></i>
+                            </div>
+                            <div class="advantage-text">
+                                <h5 class="fw-bold">选择无上限</h5>
+                                <p>经典款/季节限定/甜口/无糖，满足所有口味偏好</p>
+                            </div>
+                        </div>
+                        
+                        <div class="advantage-item">
+                            <div class="advantage-icon">
+                                <i class="bi bi-lightning-charge"></i>
+                            </div>
+                            <div class="advantage-text">
+                                <h5 class="fw-bold">实时更新</h5>
+                                <p>第一时间同步新品、隐藏菜单，永不落伍</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 第二行：左侧理念，右侧发展历程 -->
+        <div class="col-lg-6">
+            <!-- 我们的理念 -->
+            <div class="section-card">
+                <h3 class="section-title"><i class="bi bi-lightbulb-fill"></i>我们的理念</h3>
+                <div class="section-content">
+                    <div class="content-body">
+                        <p>"NaNa"是"奶茶"的亲昵昵称，更是<span class="highlight-text">"N种选择、N种快乐"</span>的缩写。我们相信，奶茶不仅是饮品，更是年轻人社交、治愈、表达自我的方式。</p>
+                        <p class="mt-2">因此，NaNaTea奶奶茶始终坚守 <span class="highlight-text">"大牌汇聚、选择自由、便捷省心"</span> 的核心，拒绝单一品牌局限，只为给热爱奶茶的你，提供更丰富、更多元、更高效的饮用体验。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-6">
+            <!-- 发展历程 -->
+            <div class="section-card">
+                <h3 class="section-title"><i class="bi bi-clock-history"></i>发展历程</h3>
+                <div class="section-content">
+                    <div class="content-body">
+                        <div class="timeline-item">
+                            <div class="timeline-year">2018年</div>
+                            <div class="timeline-content">平台上线，首批接入10+头部奶茶品牌</div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-year">2020年</div>
+                            <div class="timeline-content">合作品牌破20家，注册用户超50万</div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-year">2021年</div>
+                            <div class="timeline-content">推出"奶茶盲盒""组合套餐"功能，引爆社交平台</div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-year">2023年</div>
+                            <div class="timeline-content">合作品牌30+，服务城市扩展至100+</div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-year">至今</div>
+                            <div class="timeline-content">新增"新品测评""口味推荐"，打造奶茶爱好者社区</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 品牌愿景 - 现在位于四个栏目下方 -->
+    <div class="vision-section">
+        <h3 class="vision-title">我们的愿景</h3>
+        <div class="vision-content">
+            <p><span class="highlight-text">NaNaTea奶奶茶</span>，不止是一个奶茶订购平台，更是年轻人的<span class="highlight-text">甜系生活聚集地</span>。未来，我们会继续拓展合作品牌矩阵，优化下单、配送、互动体验，让每一位热爱奶茶的你，都能在这里找到心仪的味道、省心的服务、有趣的同好。</p>
+            <p class="mt-3 fst-italic">愿我们的平台，能承包你所有的甜，陪伴你度过每一个开心或疲惫的时刻～</p>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

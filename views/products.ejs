@@ -1,0 +1,227 @@
+<%- include('partials/header') %>
+
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/">首页</a></li>
+                <li class="breadcrumb-item active" aria-current="page">产品展示</li>
+            </ol>
+        </nav>
+
+        <h1 class="text-center mb-5">我们的测评</h1>
+
+        <div class="row">
+            <% if (typeof products !=='undefined' && products) { %>
+                <% products.forEach((product, index)=> { %>
+                    <div class="col-md-6 col-lg-3 mb-4">
+                        <div class="card fade-in-up" style="animation-delay: <%= index * 0.1 %>s">
+                            <div class="card-body text-center">
+                                <div class="product-image-container mb-3">
+                                    <img src="<%= product.image %>" alt="<%= product.name %>" class="product-image"
+                                        onerror="this.src='/images/milktea-placeholder.jpg'">
+                                </div>
+                                <h5 class="card-title">
+                                    <%= product.name %>
+                                </h5>
+                                <p class="card-text">
+                                    <%= product.description %>
+                                </p>
+                                <p class="price">¥ <%= product.price %>
+                                </p>
+                                <button class="btn btn-primary view-details" data-id="<%= product.id %>"
+                                    data-name="<%= product.name %>" data-description="<%= product.description %>"
+                                    data-price="<%= product.price %>" data-image="<%= product.image %>">查看详情</button>
+                            </div>
+                        </div>
+                    </div>
+                    <% }) %>
+                        <% } else { %>
+                            <p class="text-center">暂无产品信息</p>
+                            <% } %>
+        </div>
+    </div>
+
+    <style>
+        .product-icon {
+            font-size: 3rem;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+
+        .product-detail-card {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .product-header {
+            padding: 20px;
+            background: linear-gradient(135deg, #fff9e6 0%, #fff4cc 100%);
+            /* 淡黄色渐变 */
+            color: #333;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+
+        .product-image-container {
+            width: 100%;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-image {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .product-icon-detail {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-icon-detail img {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 50%;
+        }
+
+        .product-title {
+            margin: 0;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .product-body {
+            padding: 20px;
+        }
+
+        .product-info h4,
+        .product-price-section h4 {
+            color: #333;
+            margin-top: 0;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .product-description {
+            color: #666;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            margin: 8% auto;
+            border: none;
+            width: 80%;
+            max-width: 600px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .close {
+            color: #333;
+            /* 改为深色以适应淡黄色背景 */
+            float: right;
+            font-size: 28px;
+            font-weight: bolder;
+            cursor: pointer;
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            z-index: 10;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #bd677f;
+            /* 悬停时的颜色 */
+            text-decoration: none;
+        }
+    </style>
+
+    <!-- 产品详情模态框 -->
+    <!-- 替换现有的产品详情模态框 -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="product-detail-card">
+                <div class="product-header text-center">
+                    <div class="product-icon-detail">
+                        <img id="modalProductImage" src="/images/milktea-placeholder.jpg" alt="">
+                    </div>
+                    <h2 id="modalProductName" class="product-title"></h2>
+                </div>
+                <div class="product-body">
+                    <div class="product-info">
+                        <h4>产品介绍</h4>
+                        <p id="modalProductDescription" class="product-description"></p>
+                    </div>
+                    <div class="product-price-section">
+                        <h4>价格</h4>
+                        <p class="price" id="modalProductPrice"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 获取模态框元素
+        const modal = document.getElementById("productModal");
+        const span = document.getElementsByClassName("close")[0];
+
+        // 点击关闭按钮关闭模态框
+        span.onclick = function () {
+            modal.style.display = "none";
+        }
+
+        // 点击模态框外部区域关闭模态框
+        window.onclick = function (event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+
+        // 为每个"查看详情"按钮添加事件监听器
+        document.querySelectorAll('.view-details').forEach(button => {
+            button.addEventListener('click', function () {
+                const productId = this.getAttribute('data-id');
+                const productName = this.getAttribute('data-name');
+                const productDescription = this.getAttribute('data-description');
+                const productPrice = this.getAttribute('data-price');
+                const productImage = this.getAttribute('data-image');
+
+
+                // 设置模态框内容
+                document.getElementById('modalProductName').textContent = productName;
+                document.getElementById('modalProductDescription').textContent = productDescription;
+                document.getElementById('modalProductPrice').textContent = '¥ ' + productPrice;
+                document.getElementById('modalProductImage').src = productImage;
+                document.getElementById('modalProductImage').alt = productName;
+
+
+
+                // 显示模态框
+                modal.style.display = "block";
+            });
+        });
+    </script>
+
+
+
+    <%- include('partials/footer') %>
